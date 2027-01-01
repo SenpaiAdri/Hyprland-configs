@@ -1,0 +1,29 @@
+{
+  "mountain_art.jpg": {
+    "primary": "#b9a0ff",
+    "primary_container": "#3d3168",
+    "secondary": "#c8b0e8",
+    "tertiary": "#e8a0c8",
+    "surface": "#1b1926",
+    "surface_container": "#252336",
+    "background": "#13111c",
+    "on_surface": "#e6e0f7",
+    "surface_variant": "#2e2a3d",
+    "outline": "#938caa",
+    "error": "#ffb4ab"
+  },
+  "moon.jpg": {
+    "primary": "#d0d0d0",
+    "primary_container": "#3a3a3a",
+    "secondary": "#b8b8b8",
+    "tertiary": "#a8a8a8",
+    "surface": "#161616",
+    "surface_container": "#1e1e1e",
+    "background": "#0f0f0f",
+    "on_surface": "#ececec",
+    "surface_variant": "#2c2c2c",
+    "outline": "#6e6e6e",
+    "error": "#FF9494",
+    "on_primary": "#0f0f0f"
+  }
+}

@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Unified CLI entrypoint for wallpaper management and dynamic theming."""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import backend
+import config
+import theme
+import thumbs
+
+
+def _pick_random(*, exclude_current: bool = True) -> Path:
+    walls = config.list_wallpapers()
+    if not walls:
+        raise FileNotFoundError(f"No wallpapers in {config.WALLPAPER_DIR}")
+    if exclude_current and len(walls) > 1:
+        cur = config.read_current()
+        candidates = [w for w in walls if str(w.resolve()) != cur]
+        if candidates:
+            walls = candidates
+    return random.choice(walls)
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    listing = thumbs.build_listing(prune=True)
+    if args.json:
+        print(json.dumps(listing))
+    else:
+        for item in listing["items"]:
+            print(item["path"])
+    return 0
+
+
+def cmd_set(args: argparse.Namespace) -> int:
+    path = backend.apply_wallpaper(Path(args.path), notify_user=True)
+    print(f"Wallpaper set: {path}")
+    return 0
+
+
+def cmd_random(_args: argparse.Namespace) -> int:
+    choice = _pick_random(exclude_current=True)
+    path = backend.apply_wallpaper(choice, notify_user=True)
+    print(f"Wallpaper set: {path}")
+    return 0
+
+
+def cmd_init(_args: argparse.Namespace) -> int:
+    cur = config.read_current()
+    target = Path(cur) if cur else None
+    if target is None or not target.is_file():
+        target = _pick_random(exclude_current=False)
+    path = backend.apply_wallpaper(target, notify_user=False)
+    print(f"Wallpaper initialized: {path}")
+    return 0
+
+
+def cmd_theme(args: argparse.Namespace) -> int:
+    path = Path(args.path).expanduser().resolve()
+    if not path.is_file():
+        print(f"Wallpaper not found: {path}", file=sys.stderr)
+        return 1
+    pal = theme.apply_theme(path)
+    theme.reload_targets()
+    print(
+        f"Theme generated for {path.name}: "
+        f"primary {pal['primary']} surface {pal['surface']} dominant {pal.get('dominant')}"
+    )
+    return 0
+
+
+def cmd_prune(_args: argparse.Namespace) -> int:
+    removed = thumbs.prune_thumbs()
+    print(f"Removed {removed} stale thumbnail(s)")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="wallctl", description="Wallpaper & theme controller")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_list = sub.add_parser("list", help="List wallpapers and ensure thumbnails")
+    p_list.add_argument("--json", action="store_true", help="Output JSON for UI consumers")
+    p_list.set_defaults(func=cmd_list)
+
+    p_set = sub.add_parser("set", help="Set wallpaper and regenerate theme")
+    p_set.add_argument("path", help="Path to wallpaper image")
+    p_set.set_defaults(func=cmd_set)
+
+    p_random = sub.add_parser("random", help="Set a random wallpaper")
+    p_random.set_defaults(func=cmd_random)
+
+    p_init = sub.add_parser("init", help="Restore current wallpaper (or random fallback) silently")
+    p_init.set_defaults(func=cmd_init)
+
+    p_theme = sub.add_parser("theme", help="Regenerate and reload theme from image")
+    p_theme.add_argument("path", help="Path to wallpaper image")
+    p_theme.set_defaults(func=cmd_theme)
+
+    p_prune = sub.add_parser("prune", help="Remove stale thumbnail files")
+    p_prune.set_defaults(func=cmd_prune)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return args.func(args)
+    except (FileNotFoundError, RuntimeError) as e:
+        print(str(e), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
