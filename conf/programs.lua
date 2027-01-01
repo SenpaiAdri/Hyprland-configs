@@ -2,7 +2,7 @@ return {
     terminal = "kitty -o remember_window_size=no",
     fileManager = "nautilus",
     menu = "quickshell ipc call launcher toggle",
-    wallpaperScript = "~/.config/hypr/scripts/wallpaper.sh",
+    wallpaper = "~/.config/hypr/scripts/wallpaper/wallctl",
     powermenu = "quickshell ipc call powermenu toggle",
     mainMod = "SUPER",
 }
