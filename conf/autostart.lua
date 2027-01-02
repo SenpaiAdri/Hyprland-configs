@@ -2,7 +2,6 @@ local programs = require("conf.programs")
 
 -- This event runs once at login, not on configuration reload.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
     hl.exec_cmd("quickshell")
     hl.exec_cmd("antigravity", { workspace = "1 silent" })
     hl.exec_cmd("brave", { workspace = "2" })
