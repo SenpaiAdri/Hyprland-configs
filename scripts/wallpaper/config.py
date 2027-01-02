@@ -26,7 +26,6 @@ PALETTE_FILE = CACHE_DIR / "palette.json"
 HYPR_COLORS_FILE = CACHE_DIR / "colors.lua"
 HYPRLOCK_COLORS_FILE = CACHE_DIR / "hyprlock-colors.conf"
 
-WAYBAR_COLORS_FILE = Path.home() / ".config/waybar/colors.css"
 KITTY_COLORS_FILE = Path.home() / ".config/kitty/colors.conf"
 PRESETS_FILE = Path(__file__).resolve().parent / "presets.json"
 
