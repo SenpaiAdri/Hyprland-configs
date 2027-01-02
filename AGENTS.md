@@ -20,9 +20,9 @@ Hyprland 0.57+ Lua configuration rooted at `hyprland.lua`. Apply all Hyprland ch
 
 - `~/.cache/wallpaper/colors.lua` — loaded by `hyprland.lua` via `pcall(dofile, ...)`
 - `~/.cache/wallpaper/hyprlock-colors.conf` — sourced by `hyprlock.conf`
-- `~/.cache/wallpaper/palette.json` and `~/.cache/wallpaper/thumbs/`
+- `~/.cache/wallpaper/palette.json` (`bar_fg`, `bar_top_lum`, `tertiary`, `error` — consumed live by the Quickshell top bar's `BarPalette.qml`) and `~/.cache/wallpaper/thumbs/`
 - `~/.local/state/wallpaper/current`
-- `~/.config/waybar/colors.css` and `~/.config/kitty/colors.conf`
+- `~/.config/kitty/colors.conf`
 
 ## Cross-Repo Contracts
 

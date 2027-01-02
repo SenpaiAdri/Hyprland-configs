@@ -1,6 +1,6 @@
 # Hyprland Config
 
-Modular **Hyprland 0.57+** configuration written in Lua (`hyprland.lua` + `conf/*.lua`), paired with `hypridle`, `hyprlock`, `hyprpaper`, and a unified `wallctl` wallpaper and dynamic theming engine. Integrated with [Quickshell](https://github.com/SenpaiAdri/Quickshell-config) and Waybar.
+Modular **Hyprland 0.57+** configuration written in Lua (`hyprland.lua` + `conf/*.lua`), paired with `hypridle`, `hyprlock`, `hyprpaper`, and a unified `wallctl` wallpaper and dynamic theming engine. Integrated with [Quickshell](https://github.com/SenpaiAdri/Quickshell-config).
 
 ## Repository Layout
 
@@ -56,16 +56,15 @@ Modular **Hyprland 0.57+** configuration written in Lua (`hyprland.lua` + `conf/
 | `wallctl prune` | Remove stale cached thumbnail files |
 
 - **Daemon fallback order**: `awww` → `swww` → `hyprpaper`.
-- **Palette generation**: Extracts dominant colors with Pillow (or uses per-filename overrides in `scripts/wallpaper/presets.json`), generates a dark tonal-spot palette, and checks top-strip luminance to pick contrasting `bar_fg` text for Waybar.
+- **Palette generation**: Extracts dominant colors with Pillow (or uses per-filename overrides in `scripts/wallpaper/presets.json`), generates a dark tonal-spot palette, and checks top-strip luminance to pick contrasting `bar_fg` text for the Quickshell top bar.
 - **Generated outputs**:
   - `~/.cache/wallpaper/colors.lua` (loaded by `hyprland.lua`)
   - `~/.cache/wallpaper/hyprlock-colors.conf` (sourced by `hyprlock.conf`)
-  - `~/.cache/wallpaper/palette.json`
+  - `~/.cache/wallpaper/palette.json` (`bar_fg`, `bar_top_lum`, `tertiary`, `error` — consumed live by Quickshell's `BarPalette.qml`)
   - `~/.cache/wallpaper/thumbs/` (480px SHA-1-hashed PNG thumbnails)
   - `~/.local/state/wallpaper/current`
-  - `~/.config/waybar/colors.css`
   - `~/.config/kitty/colors.conf`
-- Reloads Waybar (`SIGUSR2`), Kitty (`SIGUSR1`), and Hyprland (`hyprctl reload`) after applying a theme.
+- Reloads Kitty (`SIGUSR1`) and Hyprland (`hyprctl reload`) after applying a theme. Quickshell watches `palette.json` live.
 
 ### Idle & Lock
 - **`hypridle.conf`**:
@@ -77,7 +76,7 @@ Modular **Hyprland 0.57+** configuration written in Lua (`hyprland.lua` + `conf/
 
 ### Autostart
 `conf/autostart.lua` uses `hl.on("hyprland.start", ...)` so entries run **once at login** (not on config reload):
-- `waybar`, `quickshell`, `hyprpaper`, `hypridle`
+- `quickshell`, `hyprpaper`, `hypridle`
 - `antigravity` (workspace `1 silent`), `brave` (workspace `2`), `cursor` (workspace `3 silent`)
 - `wl-paste` watchers for text and image history via `cliphist`
 - `wallctl init`
@@ -136,7 +135,7 @@ Defined in `conf/keybinds.lua` using defaults from `conf/programs.lua`.
 ## Dependencies
 
 - **Core**: `hyprland` (0.57+), `hyprlock`, `hypridle`, `hyprpaper` (or `awww` / `swww`), `hyprsunset`, `hyprshot`, `hyprpicker`
-- **Shell & UI**: `quickshell`, `waybar`, `kitty`, `nautilus`, `yazi`, `mousepad`, `Bibata-Modern-Ice` cursor theme, `Inter` font
+- **Shell & UI**: `quickshell`, `kitty`, `nautilus`, `yazi`, `mousepad`, `Bibata-Modern-Ice` cursor theme, `Inter` font
 - **System & Media**: `cliphist`, `wl-clipboard`, `wireplumber` (`wpctl`), `brightnessctl`, `playerctl`, `fprintd`, `libnotify` (`notify-send`)
 - **Theming CLI**: `python` 3 with `python-pillow`
 
